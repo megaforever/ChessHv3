@@ -64,7 +64,7 @@ function fbFeatures(root,c,best,phase,book){
 function fbCp(cp){const n=cp/100;return(n>=0?"+":"")+n.toFixed(2);}
 function rankCandidatesWithFischerStyle(fen,raw,cfg,assets){
  const chess=new Chess(fen),sorted=[...raw].sort((a,b)=>b.cp-a.cp),bestCp=sorted[0]?.cp||0,phase=fbPhase(chess,bestCp,sorted),weights={...assets.weights.phase_weights[phase]},book=fbBook(fen,assets,cfg),preset=cfg.fischerStylePreset||"Balanced";
- let lambda=Number(cfg.fischerInfluence??.25);if(preset==="Off")lambda=0;if(preset==="Subtle")lambda=Math.min(lambda,.12);if(preset==="Strong")lambda=Math.max(lambda,.45);if(preset==="Historical")lambda=Math.max(lambda,.7);
+ let lambda=Number(cfg.fischerInfluence??.25);if(preset==="Off")lambda=0;
  const maxDrop=preset==="Historical"?140:preset==="Strong"?90:preset==="Balanced"?65:40,names={tacticalPrecision:"Tactical Precision",pieceActivity:"Piece Activity",centralControl:"Central Control",pawnStructure:"Pawn Structure",kingSafety:"King Safety",initiative:"Initiative",endgameTechnique:"Endgame Technique",prophylaxis:"Prophylaxis",openingPreparation:"Opening Prep",conversionAccuracy:"Conversion Accuracy",defensiveResourcefulness:"Defensive Resources",exchangeJudgment:"Exchange Judgment"},out=[];
  for(const c of sorted){const f=fbFeatures(chess,c,bestCp,phase,book);if(!f)continue;const d=f.dims;let style=Object.keys(weights).reduce((n,k)=>n+(weights[k]||0)*(d[k]||0),0);
   if(cfg.fischerTacticalPreference==="forcing")style=fbClamp(style+.06*(d.tacticalPrecision-.5)+.05*(d.initiative-.5));else if(cfg.fischerTacticalPreference==="conservative")style=fbClamp(style+.07*(d.prophylaxis-.5)+.05*(d.kingSafety-.5));
