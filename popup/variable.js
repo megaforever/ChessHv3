@@ -291,6 +291,7 @@ const infoCoach = [
 
 const engineData = {
   komodo: { pic: "logo/komodo.png", label: "Komodo", elo: "3500 Elo" },
+  fischer: { pic: "logo/stockfish.jpg", label: "FischerBot", elo: "Stockfish 19 + Fischer decision layer" },
   maia3: { pic: "logo/maia_ios.png", label: "Maia 3", elo: "2600 Elo" },
   stockfish6: {
     pic: "logo/stockfish.jpg",

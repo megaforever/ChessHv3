@@ -53,7 +53,7 @@ function hideEngineSettings() {
 
   // ".auto-only" (Move to Go) est caché par défaut : seul Komodo Auto l'affiche
   document
-    .querySelectorAll(".komodo, .maia3, .stockfish6, .stockfish11, .auto-only")
+    .querySelectorAll(".komodo, .maia3, .stockfish6, .stockfish11, .auto-only, .fischer")
     .forEach((el) => {
       el.style.display = "none";
     });
@@ -131,6 +131,13 @@ function showStockfish6Setting() {
 function showStockfish11Setting() {
   hideEngineSettings();
   document.querySelectorAll(".stockfish11").forEach((el) => {
+    el.style.display = "";
+  });
+}
+
+function showFischerSetting() {
+  hideEngineSettings();
+  document.querySelectorAll(".fischer").forEach((el) => {
     el.style.display = "";
   });
 }
@@ -460,6 +467,14 @@ function applyEngineSettings(engine) {
       el("lines").max = 1;
       break;
 
+    case "fischer":
+      showFischerSetting();
+      chessConfig.lines = Math.max(1, Math.min(5, chessConfig.lines || 5));
+      el("lines").min = 1;
+      el("lines").max = 5;
+      el("lines").value = chessConfig.lines;
+      break;
+
     case "None":
     default:
       break;
@@ -550,6 +565,12 @@ function updateChessUI() {
   el("key").value = chessConfig.key;
   el("key2").value = chessConfig.key2;
   el("engine").value = chessConfig.engine;
+  el("fischerStylePreset").value = chessConfig.fischerStylePreset;
+  el("fischerOpeningRepertoire").value = chessConfig.fischerOpeningRepertoire;
+  el("fischerRepertoireFocus").value = chessConfig.fischerRepertoireFocus;
+  el("fischerTacticalPreference").value = chessConfig.fischerTacticalPreference;
+  el("fischerEndgamePreference").value = chessConfig.fischerEndgamePreference;
+  el("fischerInfluence").value = chessConfig.fischerInfluence;
 
   // Descriptions (en vert) selon l'item sélectionné
   el("bookDesc").textContent = bookDescriptions[chessConfig.bookfile] || "";
@@ -580,6 +601,7 @@ function updateChessUI() {
   el("depthValue").textContent = chessConfig.depth;
   el("depth2Value").textContent = chessConfig.depth2;
   el("depth3Value").textContent = chessConfig.depth3;
+  el("fischerInfluenceValue").textContent = Number(chessConfig.fischerInfluence).toFixed(2);
 
   el("delayMinValue").textContent = chessConfig.delay0;
   el("delayMaxValue").textContent = chessConfig.delay;
@@ -666,6 +688,7 @@ loadChessConfig(updateChessUI);
   "st6_kingSafety",
   "opening",
   "moveToGo",
+  "fischerInfluence",
 ].forEach((k) => {
   el(k).oninput = (e) => {
     chessConfig[k] = +e.target.value;
@@ -747,6 +770,14 @@ el("preview").onchange = (e) => {
   updateChessUI();
   saveChessConfig();
 };
+
+["fischerStylePreset","fischerOpeningRepertoire","fischerRepertoireFocus","fischerTacticalPreference","fischerEndgamePreference"].forEach((id) => {
+  el(id).onchange = (e) => {
+    chessConfig[id] = e.target.value;
+    updateChessUI();
+    saveChessConfig();
+  };
+});
 
 el("coach").onchange = (e) => {
   chessConfig.coach = parseInt(e.target.value);
