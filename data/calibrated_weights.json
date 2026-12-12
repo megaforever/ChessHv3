@@ -1,0 +1,121 @@
+{
+  "calibration_method": "Dirichlet-smoothed empirical PGN feature calibration across 11 Fischer games (1956-1992)",
+  "games_analyzed": 11,
+  "phase_sample_counts": {
+    "tactical": 69,
+    "quiet_middlegame": 216,
+    "advantageous": 25,
+    "defensive": 0,
+    "endgame": 152
+  },
+  "era_statistics": {
+    "Early Career (1956-1959)": {
+      "games": 1,
+      "fischer_moves": 41,
+      "captures": 11,
+      "checks": 13
+    },
+    "US Championships (1957-1967)": {
+      "games": 2,
+      "fischer_moves": 42,
+      "captures": 9,
+      "checks": 2
+    },
+    "1970 Interzonal & Belgrade": {
+      "games": 1,
+      "fischer_moves": 39,
+      "captures": 7,
+      "checks": 5
+    },
+    "1971 Candidates Matches": {
+      "games": 2,
+      "fischer_moves": 95,
+      "captures": 21,
+      "checks": 4
+    },
+    "1972 World Championship": {
+      "games": 4,
+      "fischer_moves": 195,
+      "captures": 36,
+      "checks": 8
+    },
+    "1992 Return Match": {
+      "games": 1,
+      "fischer_moves": 50,
+      "captures": 10,
+      "checks": 1
+    }
+  },
+  "phase_weights": {
+    "tactical": {
+      "tacticalPrecision": 0.2314,
+      "pieceActivity": 0.1433,
+      "centralControl": 0.1183,
+      "pawnStructure": 0.0591,
+      "kingSafety": 0.0949,
+      "initiative": 0.1638,
+      "endgameTechnique": 0.037,
+      "prophylaxis": 0.0462,
+      "openingPreparation": 0.0383,
+      "conversionAccuracy": 0.0291,
+      "defensiveResourcefulness": 0.0187,
+      "exchangeJudgment": 0.02
+    },
+    "quiet_middlegame": {
+      "tacticalPrecision": 0.0748,
+      "pieceActivity": 0.1877,
+      "centralControl": 0.156,
+      "pawnStructure": 0.1229,
+      "kingSafety": 0.0782,
+      "initiative": 0.1013,
+      "endgameTechnique": 0.0378,
+      "prophylaxis": 0.1031,
+      "openingPreparation": 0.0611,
+      "conversionAccuracy": 0.0191,
+      "defensiveResourcefulness": 0.0197,
+      "exchangeJudgment": 0.0384
+    },
+    "advantageous": {
+      "tacticalPrecision": 0.1134,
+      "pieceActivity": 0.1246,
+      "centralControl": 0.0779,
+      "pawnStructure": 0.0826,
+      "kingSafety": 0.079,
+      "initiative": 0.0824,
+      "endgameTechnique": 0.0956,
+      "prophylaxis": 0.1272,
+      "openingPreparation": 0.0185,
+      "conversionAccuracy": 0.1398,
+      "defensiveResourcefulness": 0.0202,
+      "exchangeJudgment": 0.0388
+    },
+    "defensive": {
+      "tacticalPrecision": 0.16,
+      "pieceActivity": 0.12,
+      "centralControl": 0.08,
+      "pawnStructure": 0.08,
+      "kingSafety": 0.14,
+      "initiative": 0.08,
+      "endgameTechnique": 0.04,
+      "prophylaxis": 0.1,
+      "openingPreparation": 0.02,
+      "conversionAccuracy": 0.02,
+      "defensiveResourcefulness": 0.14,
+      "exchangeJudgment": 0.02
+    },
+    "endgame": {
+      "tacticalPrecision": 0.0991,
+      "pieceActivity": 0.1431,
+      "centralControl": 0.0581,
+      "pawnStructure": 0.12,
+      "kingSafety": 0.0396,
+      "initiative": 0.0821,
+      "endgameTechnique": 0.2245,
+      "prophylaxis": 0.0594,
+      "openingPreparation": 0.018,
+      "conversionAccuracy": 0.098,
+      "defensiveResourcefulness": 0.0291,
+      "exchangeJudgment": 0.0289
+    }
+  }
+}
