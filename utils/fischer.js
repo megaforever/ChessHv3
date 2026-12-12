@@ -46,18 +46,18 @@ function fbFeatures(root,c,best,phase,book){
  let doubled=0,isolated=0,islands=0,inIsland=false;for(let f=0;f<8;f++){if(our[f]>1)doubled+=our[f]-1;if(our[f]){if(!(f>0&&our[f-1])&&!(f<7&&our[f+1]))isolated+=our[f];if(!inIsland){islands++;inIsland=true;}}else inIsland=false;}
  const kc=fbCoord(king),shieldRank=us==="w"?kc.r+1:kc.r-1;let shield=0;if(shieldRank>=0&&shieldRank<=7)for(let df=-1;df<=1;df++){const f=kc.f+df;if(f>=0&&f<8){const p=sim.get(fbSquare(f,shieldRank));if(p&&p.color===us&&p.type==="p")shield++;}}
  const loss=Math.max(0,best-c.cp),check=sim.in_check(),capture=!!move.captured,castle=!!(move.flags&&(move.flags.includes("k")||move.flags.includes("q"))),tc=fbCoord(to),fc=fbCoord(from),relTo=us==="w"?tc.r:7-tc.r,relFrom=us==="w"?fc.r:7-fc.r,end=phase==="endgame",matched=book&&book.moves.find(m=>m.uci===c.uci);
- const tacticalPrecision=fbClamp(.58+(check?.20:0)+(capture&&FBV[move.captured]>=FBV[move.piece]?.16:0)+(move.promotion?.25:0)-loss/140);
- const pieceActivity=fbClamp(.34+.09*active+(bishops>=2?.16:0)+.08*openRooks+.10*seventh+(move.piece!=="p"&&move.piece!=="k"&&relTo>=3?.08:0));
+ const tacticalPrecision=fbClamp(.58+(check ? 0.20 : 0)+(capture && FBV[move.captured]>=FBV[move.piece] ? 0.16 : 0)+(move.promotion ? 0.25 : 0)-loss/140);
+ const pieceActivity=fbClamp(.34+.09*active+(bishops>=2 ? 0.16 : 0)+.08*openRooks+.10*seventh+(move.piece!=="p"&&move.piece!=="k"&&relTo>=3 ? 0.08 : 0));
  const centralControl=fbClamp(.48+.09*(centerUs-centerThem*.85));
  const pawnStructure=fbClamp(.88-.14*doubled-.10*isolated-.07*Math.max(0,islands-2));
- const kingSafety=fbClamp(end?.72-(fbAttacked(sim,king,them)?.15:0):.44+.13*shield+(castle?.24:0)-(fbAttacked(sim,king,them)?.20:0));
- const initiative=fbClamp(.42+(relTo>relFrom?.16:0)+(relTo>=4?.14:0)+(check?.22:0)+(capture?.08:0));
+ const kingSafety=fbClamp(end ? 0.72-(fbAttacked(sim,king,them) ? 0.15 : 0):.44+.13*shield+(castle ? 0.24 : 0)-(fbAttacked(sim,king,them) ? 0.20 : 0));
+ const initiative=fbClamp(.42+(relTo>relFrom ? 0.16 : 0)+(relTo>=4 ? 0.14 : 0)+(check ? 0.22 : 0)+(capture ? 0.08 : 0));
  const kd=Math.abs(kc.f-3.5)+Math.abs(kc.r-3.5);
- const endgameTechnique=fbClamp(end?.55+(5-kd)*.07+(["k","p","r"].includes(move.piece)?.14:0):.50+(seventh>0?.16:0));
- const prophylaxis=fbClamp(.46+.08*Math.max(0,5-centerThem)+(castle?.14:0)+(!capture&&!check&&move.piece!=="p"?.10:0));
- const openingPreparation=fbClamp(matched?.65+.35*matched.weight:root.history().length/2<=12?.48+(castle?.22:0)+(["n","b"].includes(move.piece)&&relTo>=2?.16:0):.52);
- const conversionAccuracy=fbClamp(phase==="advantageous"?.55+(capture&&move.captured!=="p"?.22:0)+(loss<=12?.18:-.15):.54-loss/180);
- const defensiveResourcefulness=fbClamp(phase==="defensive"?.50+(check||capture?.22:0)+(loss<=20?.20:-.15):.55+(castle?.12:0));
+ const endgameTechnique=fbClamp(end ? 0.55+(5-kd)*.07+(["k","p","r"].includes(move.piece) ? 0.14 : 0):.50+(seventh>0 ? 0.16 : 0));
+ const prophylaxis=fbClamp(.46+.08*Math.max(0,5-centerThem)+(castle ? 0.14 : 0)+(!capture&&!check&&move.piece!=="p" ? 0.10 : 0));
+ const openingPreparation=fbClamp(matched ? 0.65+0.35*matched.weight : root.history().length/2<=12 ? 0.48+(castle ? 0.22 : 0)+(["n","b"].includes(move.piece)&&relTo>=2 ? 0.16 : 0):.52);
+ const conversionAccuracy=fbClamp(phase==="advantageous" ? 0.55+(capture&&move.captured!=="p" ? 0.22 : 0)+(loss<=12 ? 0.18 : -0.15):.54-loss/180);
+ const defensiveResourcefulness=fbClamp(phase==="defensive" ? 0.50+(check||capture ? 0.22 : 0)+(loss<=20 ? 0.20 : -0.15):.55+(castle ? 0.12 : 0));
  let exchangeJudgment=.55;if(capture&&move.captured){if(move.piece==="n"&&move.captured==="b")exchangeJudgment=.84;else if(move.piece==="b"&&move.captured==="n"&&bishops<1)exchangeJudgment=.42;else if(FBV[move.captured]>=FBV[move.piece])exchangeJudgment=.76;}else if(bishops>=2)exchangeJudgment=.68;
  return {san:move.san,pvSan,dims:{tacticalPrecision,pieceActivity,centralControl,pawnStructure,kingSafety,initiative,endgameTechnique,prophylaxis,openingPreparation,conversionAccuracy,defensiveResourcefulness,exchangeJudgment},bookMatch:matched?{lineName:book.lineName,eco:book.eco,family:book.family,priorityTier:book.priorityTier,weight:matched.weight,priorityBoost:matched.priorityBoost,note:matched.note}:null};
 }
