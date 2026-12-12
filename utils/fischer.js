@@ -30,7 +30,7 @@ function fbBook(fen,assets,cfg){
  const mode=cfg.fischerOpeningRepertoire||"modern_fischer_inspired",focus=cfg.fischerRepertoireFocus||"all",tier={signature:1.25,mainline:1.05,secondary:.85};
  const moves=(entry.repertoires[mode]||entry.repertoires.standard_competitive||[]).map(m=>{
   const core=["e4_systems","sicilian_najdorf","kings_indian"].includes(entry.family),pillar=core?1.15:.9,focusBoost=focus==="all"?1:focus===entry.family?1.35:.72;
-  return {...m,priorityBoost:Number(Math.min(.32,(mode==="historical_fischer"?.22:mode==="modern_fischer_inspired"?.14:.04)*m.weight*(tier[entry.priorityTier]||1)*pillar*focusBoost).toFixed(4));
+  return {...m,priorityBoost:Number(Math.min(.32,(mode==="historical_fischer" ? 0.22 : mode==="modern_fischer_inspired" ? 0.14 : 0.04)*m.weight*(tier[entry.priorityTier]||1)*pillar*focusBoost).toFixed(4));
  }).sort((a,b)=>b.priorityBoost-a.priorityBoost);
  return {lineName:entry.lineName,eco:entry.eco,family:entry.family,priorityTier:entry.priorityTier,moves};
 }
