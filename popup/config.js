@@ -1,11 +1,5 @@
 const defaultChessConfig = {
   engine: "komodo",
-  fischerStylePreset: "Balanced",
-  fischerInfluence: 0.25,
-  fischerOpeningRepertoire: "modern_fischer_inspired",
-  fischerRepertoireFocus: "all",
-  fischerTacticalPreference: "balanced",
-  fischerEndgamePreference: "technical",
 
   elo: 3500,
   moveToGo : 20,

@@ -23,12 +23,6 @@ chrome.storage.local.get(["chessConfig"], (result) => {
   // console.log("config storage ", result.chessConfig);
   config = result.chessConfig || {
     engine: "komodo",
-    fischerStylePreset: "Balanced",
-    fischerInfluence: 0.25,
-    fischerOpeningRepertoire: "modern_fischer_inspired",
-    fischerRepertoireFocus: "all",
-    fischerTacticalPreference: "balanced",
-    fischerEndgamePreference: "technical",
 
     elo: 3500,
     moveToGo: 20,
@@ -166,9 +160,6 @@ chrome.storage.local.get(["chessConfig"], (result) => {
     }
     if (config.engine === "auto") {
       engine = new Komodo_Auto();
-    }
-    if (config.engine === "fischer") {
-      engine = new FischerEngine();
     }
     if (config.engine === "None") {
       engine = null;
@@ -717,7 +708,7 @@ chrome.storage.local.get(["chessConfig"], (result) => {
                   }
                 }
 
-                if (config.opening > 0 && !skip && config.engine !== "fischer") {
+                if (config.opening > 0 && !skip) {
                   getBookMoves(fen_, getSide()[0]).then((booksMove) => {
                     const resultBook = booksMove.slice(0, config.opening);
 
@@ -746,7 +737,7 @@ chrome.storage.local.get(["chessConfig"], (result) => {
                     } else {
                       skip = true;
                       if (
-                        (config.engine !== "None" && (skip || config.engine === "fischer")) ||
+                        (config.engine !== "None" && skip) ||
                         (config.opening === 0 && config.engine !== "None")
                       ) {
                         engine.getMovesByFen(fen_, getSide()).then((moves) => {
@@ -784,7 +775,7 @@ chrome.storage.local.get(["chessConfig"], (result) => {
                 }
 
                 if (
-                  (config.engine !== "None" && (skip || config.engine === "fischer")) ||
+                  (config.engine !== "None" && skip) ||
                   (config.opening === 0 && config.engine !== "None")
                 ) {
                   engine.getMovesByFen(fen_, getSide()).then((moves) => {
@@ -872,7 +863,7 @@ chrome.storage.local.get(["chessConfig"], (result) => {
                 }
               }
 
-              if (config.opening > 0 && !skip && config.engine !== "fischer") {
+              if (config.opening > 0 && !skip) {
                 getBookMoves(fen_, getSide()[0]).then((booksMove) => {
                   const resultBook = booksMove.slice(0, config.opening);
 
@@ -901,7 +892,7 @@ chrome.storage.local.get(["chessConfig"], (result) => {
                   } else {
                     skip = true;
                     if (
-                      (config.engine !== "None" && (skip || config.engine === "fischer")) ||
+                      (config.engine !== "None" && skip) ||
                       (config.opening === 0 && config.engine !== "None")
                     ) {
                       engine.getMovesByFen(fen_, getSide()).then((moves) => {
@@ -931,7 +922,7 @@ chrome.storage.local.get(["chessConfig"], (result) => {
               }
 
               if (
-                (config.engine !== "None" && (skip || config.engine === "fischer")) ||
+                (config.engine !== "None" && skip) ||
                 (config.opening === 0 && config.engine !== "None")
               ) {
                 engine.getMovesByFen(fen_, getSide()).then((moves) => {
@@ -1131,7 +1122,7 @@ chrome.storage.local.get(["chessConfig"], (result) => {
                       }
                     }
 
-                    if (config.opening > 0 && !skip && config.engine !== "fischer") {
+                    if (config.opening > 0 && !skip) {
                       getBookMoves(fen_, getSide()[0]).then((booksMove) => {
                         const resultBook = booksMove.slice(0, config.opening);
 
@@ -1171,7 +1162,7 @@ chrome.storage.local.get(["chessConfig"], (result) => {
                         } else {
                           skip = true;
                           if (
-                            (config.engine !== "None" && (skip || config.engine === "fischer")) ||
+                            (config.engine !== "None" && skip) ||
                             (config.opening === 0 && config.engine !== "None")
                           ) {
                             engine
@@ -1225,7 +1216,7 @@ chrome.storage.local.get(["chessConfig"], (result) => {
                     }
 
                     if (
-                      (config.engine !== "None" && (skip || config.engine === "fischer")) ||
+                      (config.engine !== "None" && skip) ||
                       (config.opening === 0 && config.engine !== "None")
                     ) {
                       engine
@@ -1442,7 +1433,7 @@ chrome.storage.local.get(["chessConfig"], (result) => {
                 }
               }
 
-              if (config.opening > 0 && !skip && config.engine !== "fischer") {
+              if (config.opening > 0 && !skip) {
                 getBookMoves(fen_, getSide()[0]).then((booksMove) => {
                   const resultBook = booksMove.slice(0, config.opening);
 
@@ -1482,7 +1473,7 @@ chrome.storage.local.get(["chessConfig"], (result) => {
                   } else {
                     skip = true;
                     if (
-                      (config.engine !== "None" && (skip || config.engine === "fischer")) ||
+                      (config.engine !== "None" && skip) ||
                       (config.opening === 0 && config.engine !== "None")
                     ) {
                       engine
@@ -1521,7 +1512,7 @@ chrome.storage.local.get(["chessConfig"], (result) => {
                 });
               }
               if (
-                (config.engine !== "None" && (skip || config.engine === "fischer")) ||
+                (config.engine !== "None" && skip) ||
                 (config.opening === 0 && config.engine !== "None")
               ) {
                 engine.getMovesByFen(fen_, getSide()).then(async (moves) => {
@@ -1994,7 +1985,7 @@ chrome.storage.local.get(["chessConfig"], (result) => {
                   }
                 }
 
-                if (config.opening > 0 && !skip && config.engine !== "fischer") {
+                if (config.opening > 0 && !skip) {
                   getBookMoves(fen_, getSide()[0]).then((booksMove) => {
                     const resultBook = booksMove.slice(0, config.opening);
 
@@ -2030,7 +2021,7 @@ chrome.storage.local.get(["chessConfig"], (result) => {
                     } else {
                       skip = true;
                       if (
-                        (config.engine !== "None" && (skip || config.engine === "fischer")) ||
+                        (config.engine !== "None" && skip) ||
                         (config.opening === 0 && config.engine !== "None")
                       ) {
                         engine.getMovesByFen(fen_, getSide()).then((moves) => {
@@ -2077,7 +2068,7 @@ chrome.storage.local.get(["chessConfig"], (result) => {
                 }
 
                 if (
-                  (config.engine !== "None" && (skip || config.engine === "fischer")) ||
+                  (config.engine !== "None" && skip) ||
                   (config.opening === 0 && config.engine !== "None")
                 ) {
                   engine.getMovesByFen(fen_, getSide()).then((moves) => {
@@ -2173,7 +2164,7 @@ chrome.storage.local.get(["chessConfig"], (result) => {
                 }
               }
 
-              if (config.opening > 0 && !skip && config.engine !== "fischer") {
+              if (config.opening > 0 && !skip) {
                 getBookMoves(fen_, getSide()[0]).then((booksMove) => {
                   const resultBook = booksMove.slice(0, config.opening);
 
@@ -2209,7 +2200,7 @@ chrome.storage.local.get(["chessConfig"], (result) => {
                   } else {
                     skip = true;
                     if (
-                      (config.engine !== "None" && (skip || config.engine === "fischer")) ||
+                      (config.engine !== "None" && skip) ||
                       (config.opening === 0 && config.engine !== "None")
                     ) {
                       engine.getMovesByFen(fen_, getSide()).then((moves) => {
@@ -2248,7 +2239,7 @@ chrome.storage.local.get(["chessConfig"], (result) => {
               }
 
               if (
-                (config.engine !== "None" && (skip || config.engine === "fischer")) ||
+                (config.engine !== "None" && skip) ||
                 (config.opening === 0 && config.engine !== "None")
               ) {
                 engine.getMovesByFen(fen_, getSide()).then((moves) => {

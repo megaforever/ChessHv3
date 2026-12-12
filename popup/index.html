@@ -850,7 +850,6 @@
                   <option value="komodo">Komodo (3500)</option>
                   <option value="maia3">Maia 3 (2600)</option>
                 </optgroup>
-                <optgroup label="Fischer-style engine"><option value="fischer">FischerBot · Stockfish 19 + Fischer Style</option></optgroup>
                 <optgroup label="Elo adjustment not supported">
                   <option value="stockfish6">Stockfish 6</option>
                   <option value="stockfish11">Stockfish 11</option>
@@ -920,7 +919,7 @@
             </div>
           </div>
 
-          <div class="komodo stockfish6 stockfish11 wukong lozza fischer">
+          <div class="komodo stockfish6 stockfish11 wukong lozza">
             <div class="setting">
               <label
                 >Depth :
@@ -1095,62 +1094,10 @@
             ></div>
           </div>
 
-          <div class="fischer">
-            <div class="section-divider"><span>FischerBot Style</span></div>
-            <div class="setting">
-              <label>Style preset</label>
-              <select id="fischerStylePreset">
-                <option value="Off">Off · Stockfish only</option>
-                <option value="Subtle">Subtle</option>
-                <option value="Balanced">Balanced</option>
-                <option value="Strong">Strong</option>
-                <option value="Historical">Historical Fischer</option>
-              </select>
-            </div>
-            <div class="setting-help">Controls how strongly the decision layer favors Fischer-like strategic preferences. Tactical safety checks always remain active.</div>
-            <div class="setting">
-              <label>Fischer influence: <span class="value-badge" id="fischerInfluenceValue">0.25</span></label>
-              <input type="range" id="fischerInfluence" min="0" max="1" step="0.05" value="0.25" />
-            </div>
-            <div class="setting">
-              <label>Opening repertoire</label>
-              <select id="fischerOpeningRepertoire">
-                <option value="historical_fischer">Historical Fischer</option>
-                <option value="modern_fischer_inspired">Modern Fischer-inspired</option>
-                <option value="standard_competitive">Standard competitive</option>
-              </select>
-            </div>
-            <div class="setting">
-              <label>Repertoire focus</label>
-              <select id="fischerRepertoireFocus">
-                <option value="all">All Fischer systems</option>
-                <option value="e4_systems">1.e4 systems / Ruy Lopez</option>
-                <option value="sicilian_najdorf">Sicilian Najdorf</option>
-                <option value="kings_indian">King's Indian</option>
-              </select>
-            </div>
-            <div class="setting">
-              <label>Tactical preference</label>
-              <select id="fischerTacticalPreference">
-                <option value="balanced">Balanced</option>
-                <option value="forcing">Forcing / initiative</option>
-                <option value="conservative">Conservative / prophylactic</option>
-              </select>
-            </div>
-            <div class="setting">
-              <label>Endgame preference</label>
-              <select id="fischerEndgamePreference">
-                <option value="technical">Technical conversion</option>
-                <option value="dynamic">Dynamic activity</option>
-              </select>
-            </div>
-            <div class="setting-help">FischerBot analyzes Stockfish 19 MultiPV candidates, scores 12 style dimensions, checks the centipawn safety limit, and applies the selected repertoire. The on-board Project Bobby panel explains the selected move.</div>
-          </div>
-
           <!-- DISPLAY -->
           <div class="section-divider"><span>Display</span></div>
 
-          <div class="maia3 komodo stockfish11 stockfish6 wukong lozza fischer">
+          <div class="maia3 komodo stockfish11 stockfish6 wukong lozza">
             <div class="setting">
               <label
                 >Arrows :
