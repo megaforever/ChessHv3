@@ -62,6 +62,7 @@
         "utils/const.js",
         "utils/config.js",
         "utils/engines.js",
+        "utils/fischer.js",
         "utils/func.js",
         "utils/draw.js",
         "content.js"
@@ -117,7 +118,9 @@
         "lib/ort/ort.wasm.min.js",
         "analyze/engine/torch.js",
         "analyze/engine/torch.wasm",
-        "analyze/index.html"
+        "analyze/index.html",
+        "data/calibrated_weights.json",
+        "data/fischer_opening_book.json"
       ],
       "matches": [
         "<all_urls>"
