@@ -1,0 +1,29 @@
+name: FischerBot integration checks
+
+on:
+  push:
+    branches:
+      - feature/fischerbot-engine
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check utils/fischer.js
+          node --check content.js
+          node --check popup/index.js
+          node --check utils/engines.js
+      - name: Validate JSON assets
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('manifest.json', 'utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('data/calibrated_weights.json', 'utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('data/fischer_opening_book.json', 'utf8'))"
